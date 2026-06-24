@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Helmet Accident Detection</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.card{
+    background:#1c1c1c;
+    border:8px solid red;
+    border-radius:20px;
+    padding:40px;
+    margin-bottom:20px;
+    box-shadow:0px 0px 20px rgba(255,0,0,0.4);
+}
+
+h2{
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.value{
+    font-size:55px;
+    font-weight:bold;
+}
+
+.safe{
+    color:#00ff66;
+}
+
+.danger{
+    color:#ff3333;
+}
+
+.location{
+    font-size:22px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.location a{
+    color:#00ff66;
+    text-decoration:none;
+}
+
+.btn{
+    width:100%;
+    background:#25D366;
+    color:white;
+    border:none;
+    padding:25px;
+    font-size:28px;
+    font-weight:bold;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#1faa52;
+}
+
+@media(max-width:768px){
+
+.value{
+    font-size:35px;
+}
+
+h2{
+    font-size:22px;
+}
+
+.btn{
+    font-size:20px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Helmet Status -->
+    <div class="card">
+        <h2>🪖 Helmet Safety Check</h2>
+
+        <div id="helmetStatus" class="value safe">
+            YES HELMET ✅
+        </div>
+    </div>
+
+    <!-- Impact Value -->
+    <div class="card">
+        <h2>📊 MPU6050 Impact Value</h2>
+
+        <div id="impact" class="value">
+            0.00
+        </div>
+    </div>
+
+    <!-- Accident Status -->
+    <div class="card">
+        <h2>🚨 Accident Detection Status</h2>
+
+        <div id="accidentStatus" class="value safe">
+            SAFE 🟢
+        </div>
+
+        <div class="location">
+            📍 Trinity College of Engineering and Research
+            <br><br>
+            🗺️
+            <a href="https://share.google/ie5zLJLLTmVeg0e6g" target="_blank">
+                Open Live Location
+            </a>
+        </div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <button class="btn">
+        📱 SEND EMERGENCY WHATSAPP
+    </button>
+
+</div>
+
+<script>
+
+/*
+Demo Logic
+
+helmet = 1  → YES HELMET ✅
+helmet = 0  → NO HELMET ❌
+
+impact >= 4 → ACCIDENT DETECTED
+*/
+
+let helmet = 1;
+let impact = 0;
+
+setInterval(() => {
+
+    impact = (Math.random()*5).toFixed(2);
+
+    document.getElementById("impact").innerHTML = impact;
+
+    // Accident Condition
+    if(parseFloat(impact) >= 4){
+
+        helmet = 0;
+
+        document.getElementById("helmetStatus").innerHTML =
+        "NO HELMET ❌";
+
+        document.getElementById("helmetStatus").className =
+        "value danger";
+
+        document.getElementById("accidentStatus").innerHTML =
+        "ACCIDENT DETECTED 🔴";
+
+        document.getElementById("accidentStatus").className =
+        "value danger";
+
+    }
+    else{
+
+        helmet = 1;
+
+        document.getElementById("helmetStatus").innerHTML =
+        "YES HELMET ✅";
+
+        document.getElementById("helmetStatus").className =
+        "value safe";
+
+        document.getElementById("accidentStatus").innerHTML =
+        "SAFE 🟢";
+
+        document.getElementById("accidentStatus").className =
+        "value safe";
+    }
+
+},1000);
+
+</script>
+
+</body>
+</html>
